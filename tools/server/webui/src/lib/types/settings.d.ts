@@ -54,6 +54,8 @@ export interface SettingsChatServiceOptions {
 	// Custom parameters
 	custom?: string;
 	timings_per_token?: boolean;
+	// Chat template kwargs (e.g. enable_thinking for Qwen3)
+	chat_template_kwargs?: Record<string, unknown>;
 	// Callbacks
 	onChunk?: (chunk: string) => void;
 	onReasoningChunk?: (chunk: string) => void;

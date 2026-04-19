@@ -21,6 +21,7 @@
 	import { chatStore } from '$lib/stores/chat.svelte';
 	import { activeMessages, conversationsStore } from '$lib/stores/conversations.svelte';
 	import { IsMobile } from '$lib/hooks/is-mobile.svelte';
+	import { thinkingStore } from '$lib/stores/thinking.svelte';
 
 	interface Props {
 		canSend?: boolean;
@@ -223,6 +224,19 @@
 			onSettingsClick={() => chatSettingsDialog.open(SETTINGS_SECTION_TITLES.MCP)}
 		/>
 	</div>
+
+	<Button
+		type="button"
+		variant="ghost"
+		size="sm"
+		onclick={() => thinkingStore.toggle()}
+		class="h-7 rounded-full px-2.5 text-xs font-medium transition-colors {thinkingStore.enabled
+			? 'bg-primary/10 text-primary hover:bg-primary/20'
+			: 'text-muted-foreground hover:bg-muted hover:text-foreground'}"
+		title={thinkingStore.enabled ? 'Thinking ON — click to disable' : 'Thinking OFF — click to enable'}
+	>
+		{thinkingStore.enabled ? '💭 Thinking' : 'Thinking'}
+	</Button>
 
 	<div class="ml-auto flex items-center gap-1.5">
 		{#if isMobile.current}

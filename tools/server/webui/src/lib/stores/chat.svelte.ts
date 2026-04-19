@@ -46,6 +46,7 @@ import type {
 } from '$lib/types/chat';
 import type { ApiProcessingState, DatabaseMessage, DatabaseMessageExtra } from '$lib/types';
 import { ErrorDialogType, MessageRole, MessageType } from '$lib/enums';
+import { thinkingStore } from '$lib/stores/thinking.svelte';
 
 interface ConversationStateEntry {
 	lastAccessed: number;
@@ -1633,6 +1634,21 @@ class ChatStore {
 		apiOptions.backend_sampling = currentConfig.backend_sampling;
 
 		if (currentConfig.custom) apiOptions.custom = currentConfig.custom;
+
+		// Thinking mode: override sampling params and inject chat_template_kwargs
+		if (thinkingStore.enabled) {
+			apiOptions.temperature = 1.0;
+			apiOptions.top_p = 0.95;
+			apiOptions.top_k = 20;
+			apiOptions.min_p = 0.0;
+			apiOptions.chat_template_kwargs = { enable_thinking: true };
+		} else {
+			apiOptions.temperature = 0.7;
+			apiOptions.top_p = 0.8;
+			apiOptions.top_k = 20;
+			apiOptions.min_p = 0.0;
+			apiOptions.chat_template_kwargs = { enable_thinking: false };
+		}
 
 		return apiOptions;
 	}

@@ -80,6 +80,7 @@ export class ChatService {
 			backend_sampling,
 			custom,
 			timings_per_token,
+			chat_template_kwargs,
 			// Config options
 			disableReasoningParsing,
 			excludeReasoningFromContext
@@ -199,6 +200,10 @@ export class ChatService {
 			} catch (error) {
 				console.warn('Failed to parse custom parameters:', error);
 			}
+		}
+
+		if (chat_template_kwargs !== undefined) {
+			requestBody.chat_template_kwargs = chat_template_kwargs;
 		}
 
 		try {

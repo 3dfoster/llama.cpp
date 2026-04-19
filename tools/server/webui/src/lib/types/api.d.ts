@@ -239,6 +239,8 @@ export interface ApiChatCompletionRequest {
 	// Custom parameters (JSON string)
 	custom?: Record<string, unknown>;
 	timings_per_token?: boolean;
+	// Chat template kwargs (e.g. enable_thinking for Qwen3)
+	chat_template_kwargs?: Record<string, unknown>;
 }
 
 export interface ApiChatCompletionToolCallFunctionDelta {
